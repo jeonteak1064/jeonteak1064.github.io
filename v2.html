@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>김전택 | 자기소개</title>
+
+<style>
+/* ===== 기본 설정 ===== */
+:root {
+  --bg: #0e1116;
+  --bg-alt: #151a22;
+  --text: #e8ecf3;
+  --muted: #9aa5b5;
+  --point: #4f8cff;
+  --point-2: #7c5cff;
+  --gold: #ffcc66;
+  --line: rgba(255, 255, 255, .1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Pretendard", "Malgun Gothic", "맑은 고딕", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== 상단 네비게이션 ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 28px;
+  transition: background .3s, border-color .3s, backdrop-filter .3s;
+  border-bottom: 1px solid transparent;
+}
+
+.nav.scrolled {
+  background: rgba(14, 17, 22, .8);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--line);
+}
+
+.nav-logo {
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+}
+
+.nav-menu a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: color .2s, background .2s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: var(--text);
+  background: rgba(255, 255, 255, .07);
+}
+
+/* ===== 헤더 ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 100px 20px 80px;
+  background:
+    radial-gradient(600px 400px at 20% 20%, rgba(79, 140, 255, .25), transparent 70%),
+    radial-gradient(600px 400px at 80% 70%, rgba(124, 92, 255, .22), transparent 70%),
+    var(--bg);
+  overflow: hidden;
+}
+
+.hero-inner { max-width: 720px; }
+
+.hero-hello {
+  color: var(--point);
+  letter-spacing: .3em;
+  font-size: 14px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.hero-name {
+  font-size: clamp(48px, 12vw, 96px);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  background: linear-gradient(100deg, #fff, #9fc0ff 60%, var(--point-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-role {
+  color: var(--muted);
+  font-size: clamp(16px, 3vw, 20px);
+  margin-top: 8px;
+  min-height: 1.7em;
+}
+
+.typing::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--point);
+  margin-left: 3px;
+  vertical-align: -2px;
+  animation: blink .9s steps(1) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero-meta {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 32px 0;
+}
+
+.hero-meta li {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .04);
+  border-radius: 999px;
+  padding: 10px 20px;
+  backdrop-filter: blur(6px);
+}
+
+.hero-meta span {
+  color: var(--muted);
+  font-size: 13px;
+  margin-right: 8px;
+}
+
+.hero-meta strong { font-weight: 600; }
+
+.hero-btn {
+  display: inline-block;
+  padding: 14px 34px;
+  border-radius: 999px;
+  background: linear-gradient(100deg, var(--point), var(--point-2));
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.hero-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(79, 140, 255, .35);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  width: 1px;
+  height: 56px;
+  background: linear-gradient(var(--point), transparent);
+  animation: scrollDown 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollDown {
+  0%, 100% { opacity: .2; transform: translateY(0); }
+  50%      { opacity: 1;  transform: translateY(10px); }
+}
+
+/* ===== 섹션 공통 ===== */
+.section { padding: 110px 20px; }
+.section-alt { background: var(--bg-alt); }
+
+.section-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.section-tag {
+  color: var(--point);
+  font-size: 13px;
+  letter-spacing: .25em;
+  font-weight: 700;
+}
+
+.section-title {
+  font-size: clamp(28px, 6vw, 42px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  margin: 6px 0 10px;
+}
+
+.section-desc {
+  color: var(--muted);
+  margin-bottom: 40px;
+}
+
+/* ===== 숫자 요약 ===== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.stat {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .03);
+  padding: 24px 18px;
+  text-align: center;
+}
+
+.stat b {
+  display: block;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  background: linear-gradient(100deg, var(--point), var(--point-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ===== 경력 타임라인 ===== */
+.timeline {
+  list-style: none;
+  position: relative;
+  margin-top: 40px;
+  padding-left: 28px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(var(--point), var(--point-2), transparent);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 34px;
+}
+
+.timeline-item:last-child { padding-bottom: 0; }
+
+.timeline-dot {
+  position: absolute;
+  left: -28px;
+  top: 8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--point);
+  box-shadow: 0 0 0 5px rgba(79, 140, 255, .18);
+}
+
+.timeline-item.medal .timeline-dot {
+  background: var(--gold);
+  box-shadow: 0 0 0 5px rgba(255, 204, 102, .18);
+}
+
+.timeline-body h3 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.timeline-body p { color: var(--muted); }
+
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2a1f00;
+  background: var(--gold);
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin-left: 8px;
+  vertical-align: 2px;
+}
+
+/* ===== 자격증 ===== */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.cert {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .03);
+  border-radius: 14px;
+  padding: 18px 20px;
+  transition: transform .25s, border-color .25s, background .25s;
+}
+
+.cert:hover {
+  transform: translateY(-4px);
+  border-color: rgba(79, 140, 255, .5);
+  background: rgba(79, 140, 255, .07);
+}
+
+.cert-mark {
+  flex: 0 0 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(140deg, var(--point), var(--point-2));
+  font-size: 20px;
+}
+
+.cert-name {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.cert-sub {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ===== 스킬 카드 ===== */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.skill-card {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .03);
+  border-radius: 18px;
+  padding: 26px 22px;
+  transition: transform .3s, border-color .3s, background .3s;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(79, 140, 255, .5);
+  background: rgba(79, 140, 255, .07);
+}
+
+.skill-icon { font-size: 30px; margin-bottom: 10px; }
+
+.skill-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.skill-card p {
+  color: var(--muted);
+  font-size: 14px;
+  min-height: 44px;
+}
+
+.bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--point), var(--point-2));
+  transition: width 1.2s cubic-bezier(.2, .8, .2, 1);
+}
+
+.bar.on i { width: var(--v); }
+
+/* ===== 맨 위로 버튼 ===== */
+.to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 100;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(21, 26, 34, .9);
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s, transform .3s;
+}
+
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+/* ===== 푸터 ===== */
+.footer {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* ===== 스크롤 등장 효과 ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-scroll, .typing::after { animation: none; }
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 600px) {
+  .section { padding: 80px 18px; }
+  .nav { padding: 12px 16px; }
+  .nav-menu a { padding: 8px 10px; font-size: 13px; }
+  .hero-meta { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+  <!-- 상단 메뉴 -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo">김전택</div>
+    <ul class="nav-menu">
+      <li><a href="#career">경력</a></li>
+      <li><a href="#cert">자격증</a></li>
+      <li><a href="#skills">스킬</a></li>
+    </ul>
+  </nav>
+
+  <!-- 헤더 -->
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <p class="hero-hello">Hello, I'm</p>
+      <h1 class="hero-name">김전택</h1>
+      <p class="hero-role typing" id="typing"></p>
+
+      <ul class="hero-meta">
+        <li><span>나이</span><strong id="age">만 17세</strong></li>
+        <li><span>생년월일</span><strong>2009. 07. 10.</strong></li>
+      </ul>
+
+      <a class="hero-btn" href="#career">더 알아보기</a>
+    </div>
+    <div class="hero-scroll" aria-hidden="true"></div>
+  </header>
+
+  <main>
+
+    <!-- 경력 -->
+    <section id="career" class="section reveal">
+      <div class="section-inner">
+        <p class="section-tag">CAREER</p>
+        <h2 class="section-title">경력</h2>
+
+        <div class="stats">
+          <div class="stat"><b data-count="1">0</b><span>기능경기대회 입상</span></div>
+          <div class="stat"><b data-count="7" data-suffix="+">0</b><span>보유 자격증</span></div>
+          <div class="stat"><b data-count="3" data-suffix="+">0</b><span>취업 캠프 참여</span></div>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item medal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-body">
+              <h3>지방기능경기대회<span class="badge">🥈 은메달</span></h3>
+              <p>웹 디자인 및 개발 직종 은메달 수상</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-body">
+              <h3>자격증 취득</h3>
+              <p>컴퓨터활용능력 2급 외 6개 이상 사무 / 회계 관련 자격증 취득</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-body">
+              <h3>취업 캠프 참여</h3>
+              <p>여러 취업 캠프에 참여하며 실무 역량과 현장 감각을 쌓음</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 자격증 -->
+    <section id="cert" class="section section-alt reveal">
+      <div class="section-inner">
+        <p class="section-tag">CERTIFICATE</p>
+        <h2 class="section-title">자격증</h2>
+        <p class="section-desc">사무 자동화와 문서 처리 분야를 중심으로 자격증을 취득했습니다.</p>
+
+        <!-- ▼▼▼ 자격증은 여기만 고치면 됩니다 ▼▼▼
+             { name: "자격증 이름", sub: "설명(비워도 됨)" } 형태로 줄을 추가/삭제하세요. -->
+        <div class="cert-grid" id="certGrid"></div>
+      </div>
+    </section>
+
+    <!-- 스킬 -->
+    <section id="skills" class="section reveal">
+      <div class="section-inner">
+        <p class="section-tag">SKILLS</p>
+        <h2 class="section-title">스킬</h2>
+
+        <p class="section-desc">
+          웹 디자인부터 개발까지 직접 만들 수 있고, 게임 모델링 작업도 다룹니다.
+        </p>
+
+        <div class="skill-grid">
+          <article class="skill-card">
+            <div class="skill-icon">🎨</div>
+            <h3>웹 디자인</h3>
+            <p>레이아웃 구성과 UI 디자인 · 반응형 화면 설계</p>
+            <div class="bar"><i style="--v:90%"></i></div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">💻</div>
+            <h3>웹 개발</h3>
+            <p>HTML · CSS · JavaScript 기반 웹 페이지 제작</p>
+            <div class="bar"><i style="--v:85%"></i></div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">🧊</div>
+            <h3>게임 모델링</h3>
+            <p>3D 모델링 및 게임 리소스 제작</p>
+            <div class="bar"><i style="--v:70%"></i></div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">📊</div>
+            <h3>사무 / 회계</h3>
+            <p>컴퓨터활용능력 · MOS · E-TEST 기반 문서 처리</p>
+            <div class="bar"><i style="--v:80%"></i></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <button class="to-top" id="toTop" aria-label="맨 위로">↑</button>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> 김전택 · Portfolio</p>
+  </footer>
+
+<script>
+/* =========================================================
+   ★ 자격증 목록 — 여기에 이름만 추가하면 화면에 자동으로 나옵니다
+   ========================================================= */
+const CERTS = [
+  { name: "E-TEST 마스터",       sub: "정보활용능력 최상위 등급" },
+  { name: "MOS 마스터",          sub: "Microsoft Office Specialist Master" },
+  { name: "컴퓨터활용능력 2급",   sub: "대한상공회의소" },
+
+  // 기억나는 대로 아래에 한 줄씩 추가하세요.
+  // { name: "여기에 자격증 이름", sub: "설명(없으면 지워도 됨)" },
+];
+
+const CERT_ICONS = ["🏅", "🖥️", "📗", "📘", "📙", "📕", "🗂️", "⌨️"];
+
+const certGrid = document.getElementById('certGrid');
+if (certGrid) {
+  certGrid.innerHTML = CERTS.map((c, i) => `
+    <div class="cert">
+      <div class="cert-mark">${CERT_ICONS[i % CERT_ICONS.length]}</div>
+      <div>
+        <div class="cert-name">${c.name}</div>
+        ${c.sub ? `<div class="cert-sub">${c.sub}</div>` : ``}
+      </div>
+    </div>
+  `).join('');
+}
+
+
+/* ===== 1. 생년월일로 만 나이 자동 계산 ===== */
+const BIRTH = { year: 2009, month: 7, day: 10 }; // 2009년 7월 10일
+
+function getAge(birth) {
+  const today = new Date();
+  let age = today.getFullYear() - birth.year;
+
+  // 올해 생일이 아직 안 지났으면 1살 빼기
+  const notYet =
+    today.getMonth() + 1 < birth.month ||
+    (today.getMonth() + 1 === birth.month && today.getDate() < birth.day);
+
+  if (notYet) age--;
+  return age;
+}
+
+document.getElementById('age').textContent = `만 ${getAge(BIRTH)}세`;
+document.getElementById('year').textContent = new Date().getFullYear();
+
+
+/* ===== 2. 타이핑 효과 ===== */
+const TYPING_WORDS = ["웹 디자이너 & 개발자", "게임 모델러", "2009년생 실무 지망생"];
+const typingEl = document.getElementById('typing');
+
+let wordIdx = 0, charIdx = 0, deleting = false;
+
+function typeLoop() {
+  const word = TYPING_WORDS[wordIdx];
+  charIdx += deleting ? -1 : 1;
+  typingEl.textContent = word.slice(0, charIdx);
+
+  let delay = deleting ? 45 : 110;
+
+  if (!deleting && charIdx === word.length) {
+    delay = 1600;          // 다 쓰고 잠깐 멈춤
+    deleting = true;
+  } else if (deleting && charIdx === 0) {
+    deleting = false;
+    wordIdx = (wordIdx + 1) % TYPING_WORDS.length;
+    delay = 300;
+  }
+
+  setTimeout(typeLoop, delay);
+}
+typeLoop();
+
+
+/* ===== 3. 스크롤 시 섹션 등장 효과 ===== */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('show');
+    revealObserver.unobserve(entry.target);
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+
+/* ===== 4. 스킬 게이지 채우기 ===== */
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('on');
+    barObserver.unobserve(entry.target);
+  });
+}, { threshold: 0.4 });
+
+document.querySelectorAll('.bar').forEach((bar) => barObserver.observe(bar));
+
+
+/* ===== 5. 숫자 카운트업 ===== */
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+
+    const el = entry.target;
+    const goal = Number(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    let now = 0;
+
+    const timer = setInterval(() => {
+      now++;
+      el.textContent = now + (now === goal ? suffix : '');
+      if (now >= goal) clearInterval(timer);
+    }, 260);
+
+    countObserver.unobserve(el);
+  });
+}, { threshold: 0.6 });
+
+document.querySelectorAll('[data-count]').forEach((el) => countObserver.observe(el));
+
+
+/* ===== 6. 스크롤에 따른 네비 / 맨위로 버튼 ===== */
+const nav = document.getElementById('nav');
+const toTop = document.getElementById('toTop');
+const links = document.querySelectorAll('.nav-menu a');
+const sections = [...links].map((a) => document.querySelector(a.getAttribute('href')));
+
+function onScroll() {
+  const y = window.scrollY;
+
+  nav.classList.toggle('scrolled', y > 40);
+  toTop.classList.toggle('show', y > 500);
+
+  // 현재 보고 있는 섹션 메뉴에 표시
+  let current = -1;
+  sections.forEach((sec, i) => {
+    if (sec && sec.getBoundingClientRect().top <= 120) current = i;
+  });
+  links.forEach((a, i) => a.classList.toggle('active', i === current));
+}
+
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+toTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+
+/* ===== 7. 카드 마우스 따라 기울기 ===== */
+document.querySelectorAll('.skill-card').forEach((card) => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 8;
+    card.style.transform = `translateY(-6px) rotateX(${-y}deg) rotateY(${x}deg)`;
+  });
+
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+</script>
+<a href="./" style="position:fixed;left:14px;bottom:14px;z-index:9999;font:600 13px/1 system-ui,-apple-system,sans-serif;text-decoration:none;color:#fff;background:rgba(18,20,26,.85);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.35)">&#8592; 목록</a>
+</body>
+</html>

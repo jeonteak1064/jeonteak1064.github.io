@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>김전택 — 자기소개 페이지</title>
+<meta name="description" content="김전택 자기소개 페이지 — 5가지 디자인 버전">
+
+<style>
+:root {
+  --bg:    #0d1014;
+  --card:  #151a21;
+  --line:  rgba(255,255,255,.11);
+  --text:  #e9edf4;
+  --dim:   #97a2b3;
+  --point: #6ea8ff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(800px 500px at 15% -10%, rgba(110,168,255,.12), transparent 60%),
+    radial-gradient(700px 500px at 90% 110%, rgba(180,120,255,.10), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Pretendard", "Malgun Gothic", "맑은 고딕", sans-serif;
+  line-height: 1.7;
+  padding: 70px 20px 80px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 1000px; margin: 0 auto; }
+
+/* ===== 헤더 ===== */
+.head { text-align: center; margin-bottom: 54px; }
+
+.head small {
+  font-size: 12px;
+  letter-spacing: .3em;
+  color: var(--point);
+  text-transform: uppercase;
+}
+
+.head h1 {
+  font-size: clamp(38px, 8vw, 64px);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  margin: 10px 0 6px;
+  background: linear-gradient(100deg, #fff, #a9c8ff 65%, #c9a8ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.head p { color: var(--dim); font-size: 16px; }
+
+.head ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.head li {
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.04);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 13.5px;
+  color: var(--dim);
+}
+
+.head li b { color: var(--text); font-weight: 600; }
+
+/* ===== 카드 목록 ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .28s, border-color .28s, box-shadow .28s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(110,168,255,.55);
+  box-shadow: 0 20px 46px rgba(0,0,0,.5);
+}
+
+/* 미니 미리보기 */
+.thumb {
+  height: 168px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  padding: 16px;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.card-body { padding: 20px 22px 24px; }
+
+.card-no {
+  font-size: 11.5px;
+  letter-spacing: .22em;
+  color: var(--point);
+  font-weight: 700;
+}
+
+.card h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  margin: 4px 0 7px;
+}
+
+.card p { color: var(--dim); font-size: 14px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+
+.tags b {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--dim);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.go {
+  margin-top: 16px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--point);
+}
+
+.card:hover .go::after { margin-left: 10px; }
+.go::after { content: "→"; margin-left: 6px; transition: margin-left .25s; }
+
+.pick {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  background: #ffd75e;
+  color: #1a1400;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  border-radius: 999px;
+  padding: 3px 11px;
+}
+
+/* ===== 미리보기별 스타일 ===== */
+
+/* v2 다크 네온 */
+.t-v2 {
+  background:
+    radial-gradient(150px 100px at 25% 25%, rgba(79,140,255,.4), transparent 70%),
+    radial-gradient(150px 100px at 80% 75%, rgba(124,92,255,.35), transparent 70%),
+    #0e1116;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.t-v2 b {
+  display: block;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  background: linear-gradient(100deg,#fff,#9fc0ff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.t-v2 i { font-style: normal; color: #8ba3c7; font-size: 10px; letter-spacing: .2em; }
+
+/* v3 편집 */
+.t-v3 {
+  background: #f7f4ef;
+  color: #17150f;
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 12px;
+  align-items: center;
+}
+.t-v3 .l { border-right: 1px solid #ddd6c9; padding-right: 10px; height: 78%; }
+.t-v3 b { display: block; font-size: 21px; font-family: Georgia, serif; letter-spacing: -.02em; }
+.t-v3 em { font-style: normal; font-size: 7.5px; letter-spacing: .22em; color: #b8492c; }
+.t-v3 .r span { display: block; height: 1px; background: #ddd6c9; margin: 7px 0; }
+.t-v3 .r u { text-decoration: none; font-size: 12px; font-family: Georgia, serif; }
+
+/* v4 브루탈리즘 */
+.t-v4 {
+  background: #fdf6e3;
+  background-image:
+    linear-gradient(rgba(18,16,12,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18,16,12,.07) 1px, transparent 1px);
+  background-size: 14px 14px;
+  color: #12100c;
+  display: grid;
+  place-items: center;
+}
+.t-v4 .b {
+  background: #7ee0f5;
+  border: 3px solid #12100c;
+  box-shadow: 5px 5px 0 #12100c;
+  padding: 12px 18px;
+  transform: rotate(-2deg);
+}
+.t-v4 b { font-size: 26px; font-weight: 900; letter-spacing: -.04em; }
+.t-v4 i { font-style: normal; display: block; font-size: 8px; font-weight: 800; letter-spacing: .18em; }
+
+/* v5 코드 에디터 */
+.t-v5 {
+  background: #0b0f14;
+  font-family: Consolas, monospace;
+  color: #c8d6e0;
+  padding-top: 0;
+}
+.t-v5 .bar {
+  display: flex; gap: 5px; align-items: center;
+  background: #0a0e13; border-bottom: 1px solid #1e2a36;
+  margin: -16px -16px 12px; padding: 7px 12px;
+}
+.t-v5 .bar s { width: 7px; height: 7px; border-radius: 50%; }
+.t-v5 .code div { white-space: nowrap; }
+.t-v5 .n { color: #33404d; margin-right: 8px; }
+.t-v5 .k { color: #79c0ff; }
+.t-v5 .s { color: #ffb86c; }
+.t-v5 .f { color: #6ee787; }
+.t-v5 .c { color: #4e6272; }
+
+/* v6 RPG */
+.t-v6 {
+  background:
+    radial-gradient(200px 120px at 50% -10%, #26307a, transparent 65%),
+    #070b22;
+  display: grid;
+  place-items: center;
+  font-family: monospace;
+}
+.t-v6 .win {
+  border: 3px solid #f3efe0;
+  box-shadow: 0 0 0 3px #070b22, 0 0 0 6px #f3efe0;
+  background: linear-gradient(180deg,#1c2560,#131a45);
+  padding: 12px 16px;
+  text-align: center;
+}
+.t-v6 b { font-size: 20px; color: #eef1ff; letter-spacing: .02em; }
+.t-v6 i { font-style: normal; font-size: 9px; color: #ffd75e; display: block; letter-spacing: .12em; }
+.t-v6 .g { height: 6px; background: #0c123a; border: 1px solid #f3efe0; margin-top: 7px; }
+.t-v6 .g s { display: block; height: 100%; width: 74%; background: #7dff9c; }
+
+/* ===== 푸터 ===== */
+.foot {
+  text-align: center;
+  color: var(--dim);
+  font-size: 13px;
+  margin-top: 52px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.foot a { color: var(--point); text-decoration: none; }
+.foot a:hover { text-decoration: underline; }
+
+@media (max-width: 560px) {
+  body { padding: 46px 16px 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="head">
+    <small>Profile</small>
+    <h1>김전택</h1>
+    <p>웹 디자인 · 개발 / 게임 모델링</p>
+
+    <ul>
+      <li><b id="age">만 17세</b></li>
+      <li>2009. 07. 10.</li>
+      <li>기능경기대회 <b>은메달</b></li>
+      <li>자격증 <b>7개+</b></li>
+    </ul>
+  </header>
+
+  <main class="grid">
+
+    <!-- v5 (킵) -->
+    <a class="card" href="v5.html">
+      <div class="thumb t-v5">
+        <span class="pick">★ PICK</span>
+        <div class="bar">
+          <s style="background:#ff5f57"></s><s style="background:#febc2e"></s><s style="background:#28c840"></s>
+        </div>
+        <div class="code">
+          <div><span class="n">1</span><span class="c">// 안녕하세요</span></div>
+          <div><span class="n">2</span><span class="f">const</span> me = {</div>
+          <div><span class="n">3</span>&nbsp;&nbsp;<span class="k">name</span>: <span class="s">"김전택"</span>,</div>
+          <div><span class="n">4</span>&nbsp;&nbsp;<span class="k">age</span>: <span class="s">17</span>,</div>
+          <div><span class="n">5</span>};</div>
+          <div><span class="n">6</span><span class="f">$</span> whoami<span style="color:#6ee787">▊</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-no">VERSION 05</p>
+        <h2>코드 에디터 &amp; 터미널</h2>
+        <p>자기소개를 코드로 보여주고, 아래 터미널에 명령어를 직접 입력할 수 있습니다.</p>
+        <div class="tags"><b>다크</b><b>모노스페이스</b><b>인터랙티브</b></div>
+        <p class="go">들어가기</p>
+      </div>
+    </a>
+
+    <!-- v6 -->
+    <a class="card" href="v6.html">
+      <div class="thumb t-v6">
+        <div class="win">
+          <i>LV.17</i>
+          <b>김전택</b>
+          <div class="g"><s></s></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-no">VERSION 06</p>
+        <h2>RPG 캐릭터 정보창</h2>
+        <p>능력치·스킬·아이템(자격증)·업적으로 구성된 게임 스테이터스 화면입니다.</p>
+        <div class="tags"><b>픽셀</b><b>게임 UI</b><b>대사창</b></div>
+        <p class="go">들어가기</p>
+      </div>
+    </a>
+
+    <!-- v3 -->
+    <a class="card" href="v3.html">
+      <div class="thumb t-v3">
+        <div class="l">
+          <b>김전택</b>
+          <em>KIM JEONTAEK</em>
+        </div>
+        <div class="r">
+          <u>01 소개</u>
+          <span></span>
+          <u>02 경력</u>
+          <span></span>
+          <u>03 자격증</u>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-no">VERSION 03</p>
+        <h2>편집 · 매거진</h2>
+        <p>명조체와 괘선으로 정리한 차분한 이력서형 레이아웃. 제출용으로 가장 무난합니다.</p>
+        <div class="tags"><b>밝은 테마</b><b>명조체</b><b>사이드바</b></div>
+        <p class="go">들어가기</p>
+      </div>
+    </a>
+
+    <!-- v4 -->
+    <a class="card" href="v4.html">
+      <div class="thumb t-v4">
+        <div class="b">
+          <i>WEB / 3D · 2009</i>
+          <b>김전택</b>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-no">VERSION 04</p>
+        <h2>네오브루탈리즘</h2>
+        <p>두꺼운 검은 테두리와 하드 그림자, 형광색 블록으로 구성한 강렬한 화면입니다.</p>
+        <div class="tags"><b>형광색</b><b>굵은 테두리</b><b>티커</b></div>
+        <p class="go">들어가기</p>
+      </div>
+    </a>
+
+    <!-- v2 -->
+    <a class="card" href="v2.html">
+      <div class="thumb t-v2">
+        <div>
+          <b>김전택</b>
+          <i>WEB DESIGNER &amp; DEVELOPER</i>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-no">VERSION 02</p>
+        <h2>다크 네온</h2>
+        <p>그라데이션 배경에 타이핑 효과와 숫자 카운트업이 들어간 표준적인 원페이지입니다.</p>
+        <div class="tags"><b>다크</b><b>타이핑</b><b>게이지</b></div>
+        <p class="go">들어가기</p>
+      </div>
+    </a>
+
+  </main>
+
+  <footer class="foot">
+    <p>© <span id="year">2026</span> 김전택 · 자기소개 페이지</p>
+    <p style="margin-top:6px">
+      <a href="https://github.com/jeonteak1064/jeonteak1064.github.io">GitHub 저장소</a>
+    </p>
+  </footer>
+
+</div>
+
+<script>
+/* 생년월일로 만 나이 자동 계산 */
+const BIRTH = { year: 2009, month: 7, day: 10 };
+
+function getAge(b) {
+  const t = new Date();
+  let age = t.getFullYear() - b.year;
+  const notYet =
+    t.getMonth() + 1 < b.month ||
+    (t.getMonth() + 1 === b.month && t.getDate() < b.day);
+  if (notYet) age--;
+  return age;
+}
+
+document.getElementById('age').textContent = `만 ${getAge(BIRTH)}세`;
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

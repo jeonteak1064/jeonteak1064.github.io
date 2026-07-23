@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>김전택 — STATUS</title>
+
+<style>
+/* =========================================================
+   V6 — 게임 캐릭터 정보창 (RPG STATUS WINDOW)
+   ========================================================= */
+:root {
+  --deep:    #070b22;
+  --navy:    #131a45;
+  --navy-2:  #1c2560;
+  --frame:   #f3efe0;
+  --text:    #eef1ff;
+  --dim:     #9aa3d4;
+
+  --gold:    #ffd75e;
+  --red:     #ff5d6c;
+  --blue:    #5ec8ff;
+  --green:   #7dff9c;
+  --purple:  #c58fff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(1000px 600px at 50% -15%, #26307a, transparent 65%),
+    radial-gradient(700px 500px at 10% 110%, #3a1a5e, transparent 60%),
+    var(--deep);
+  color: var(--text);
+  font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo",
+               "Malgun Gothic", "맑은 고딕", monospace;
+  line-height: 1.8;
+  padding: 26px 16px 60px;
+  -webkit-font-smoothing: none;
+}
+
+/* 별 배경 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 78% 14%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 34% 68%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 88% 74%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 58% 40%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 22% 88%, #fff, transparent);
+  opacity: .5;
+  animation: twinkle 3.5s steps(2) infinite;
+}
+
+@keyframes twinkle { 50% { opacity: .18; } }
+
+.stage {
+  position: relative;
+  z-index: 1;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+/* ===== 픽셀 프레임 ===== */
+.frame {
+  background: linear-gradient(180deg, var(--navy-2), var(--navy));
+  border: 4px solid var(--frame);
+  box-shadow:
+    0 0 0 4px var(--deep),
+    0 0 0 8px var(--frame),
+    0 18px 0 8px rgba(0, 0, 0, .45);
+  padding: 22px;
+}
+
+/* ===== 캐릭터 헤더 ===== */
+.head {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+/* 픽셀 아바타 */
+.avatar {
+  width: 108px;
+  height: 108px;
+  display: grid;
+  place-items: center;
+  font-size: 52px;
+  background: repeating-conic-gradient(#20296b 0 25%, #1a2258 0 50%) 0 0 / 16px 16px;
+  border: 3px solid var(--frame);
+  box-shadow: inset 0 0 0 3px var(--deep);
+}
+
+.name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lv {
+  background: var(--gold);
+  color: var(--deep);
+  font-size: 15px;
+  padding: 1px 10px;
+  border: 2px solid var(--frame);
+}
+
+.name {
+  font-size: 34px;
+  letter-spacing: .02em;
+  text-shadow: 3px 3px 0 var(--deep);
+}
+
+.job {
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: .1em;
+  margin-bottom: 10px;
+}
+
+/* 게이지 */
+.gauge {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  margin-bottom: 5px;
+}
+
+.gauge b { font-weight: 400; }
+.gauge .hp { color: var(--red); }
+.gauge .mp { color: var(--blue); }
+.gauge .ex { color: var(--green); }
+
+.track {
+  height: 14px;
+  background: #0c123a;
+  border: 2px solid var(--frame);
+  padding: 2px;
+}
+
+.fill {
+  height: 100%;
+  width: 0;
+  transition: width 1.4s steps(20);
+  background-size: 8px 100%;
+}
+
+.fill.hp { background-image: repeating-linear-gradient(90deg, var(--red) 0 6px, #c33 6px 8px); }
+.fill.mp { background-image: repeating-linear-gradient(90deg, var(--blue) 0 6px, #3a9 6px 8px); }
+.fill.ex { background-image: repeating-linear-gradient(90deg, var(--green) 0 6px, #3b8 6px 8px); }
+
+.gauge span { color: var(--dim); font-size: 11.5px; }
+
+/* ===== 메뉴 탭 ===== */
+.menu {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 22px 0 0;
+}
+
+.menu button {
+  flex: 1 1 140px;
+  background: var(--navy);
+  color: var(--dim);
+  border: 3px solid var(--frame);
+  font: inherit;
+  font-size: 14px;
+  padding: 9px 6px;
+  cursor: pointer;
+  letter-spacing: .06em;
+  transition: background .12s, color .12s, transform .12s;
+}
+
+.menu button:hover { color: var(--text); background: var(--navy-2); }
+
+.menu button.on {
+  background: var(--gold);
+  color: var(--deep);
+  transform: translateY(-3px);
+}
+
+.menu button::before {
+  content: "▸ ";
+  opacity: 0;
+}
+
+.menu button.on::before { opacity: 1; }
+
+/* ===== 패널 ===== */
+.panel { display: none; margin-top: 18px; }
+.panel.on { display: block; animation: pop .2s steps(3); }
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.panel-title {
+  font-size: 13px;
+  letter-spacing: .22em;
+  color: var(--gold);
+  border-bottom: 3px double rgba(243, 239, 224, .4);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+/* 능력치 */
+.stats { display: grid; gap: 12px; }
+
+.stat {
+  display: grid;
+  grid-template-columns: 120px 1fr 46px;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.stat .blocks {
+  display: flex;
+  gap: 3px;
+}
+
+.stat .blocks i {
+  flex: 1;
+  height: 15px;
+  background: #0c123a;
+  border: 1px solid #364084;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform .3s steps(2), background .3s;
+}
+
+.stat.on .blocks i { transform: scaleY(1); }
+.stat.on .blocks i.f { background: var(--gold); border-color: var(--gold); }
+
+.stat .num { color: var(--gold); text-align: right; font-size: 13px; }
+
+.stat-note {
+  margin-top: 16px;
+  font-size: 12.5px;
+  color: var(--dim);
+}
+
+/* 스킬 */
+.skills { display: grid; gap: 12px; }
+
+.skill {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 14px;
+  align-items: start;
+  border: 2px solid rgba(243, 239, 224, .35);
+  background: rgba(12, 18, 58, .6);
+  padding: 14px 16px;
+  cursor: default;
+  transition: border-color .15s, background .15s, transform .15s;
+}
+
+.skill:hover {
+  border-color: var(--gold);
+  background: rgba(28, 37, 96, .8);
+  transform: translateX(4px);
+}
+
+.skill .ic {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  background: #0c123a;
+  border: 2px solid var(--frame);
+}
+
+.skill h3 { font-size: 17px; font-weight: 400; margin-bottom: 2px; }
+
+.skill .lvtag {
+  font-size: 11.5px;
+  color: var(--deep);
+  background: var(--green);
+  padding: 0 7px;
+  margin-left: 8px;
+  vertical-align: 2px;
+}
+
+.skill p { font-size: 13px; color: var(--dim); }
+
+.skill .cost {
+  font-size: 12px;
+  color: var(--blue);
+  margin-top: 4px;
+}
+
+/* 아이템 (자격증) */
+.items { display: grid; gap: 10px; }
+
+.item {
+  display: grid;
+  grid-template-columns: 46px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  border: 2px solid rgba(243, 239, 224, .35);
+  background: rgba(12, 18, 58, .6);
+  padding: 12px 14px;
+  transition: border-color .15s, background .15s, transform .15s;
+}
+
+.item:hover { background: rgba(28, 37, 96, .85); transform: translateX(4px); }
+
+.item .slot {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  background: #0c123a;
+  border: 2px solid currentColor;
+}
+
+.item .nm { font-size: 16px; }
+.item .ds { font-size: 12.5px; color: var(--dim); }
+
+.item .rank {
+  font-size: 11.5px;
+  letter-spacing: .12em;
+  border: 2px solid currentColor;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+
+.r-legend { color: var(--gold); }
+.r-epic   { color: var(--purple); }
+.r-rare   { color: var(--blue); }
+
+.r-legend.item:hover, .item.r-legend { border-color: rgba(255, 215, 94, .55); }
+
+.item-note {
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--dim);
+  border: 2px dashed rgba(243, 239, 224, .28);
+  padding: 10px 14px;
+  text-align: center;
+}
+
+/* 업적 (경력) */
+.quests { display: grid; gap: 12px; }
+
+.quest {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 14px;
+  border: 2px solid rgba(243, 239, 224, .35);
+  background: rgba(12, 18, 58, .6);
+  padding: 14px 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.quest.clear { border-color: rgba(255, 215, 94, .6); }
+
+.quest .medal {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  background: #0c123a;
+  border: 2px solid var(--gold);
+}
+
+.quest h3 { font-size: 17px; font-weight: 400; margin-bottom: 3px; }
+.quest p { font-size: 13px; color: var(--dim); }
+
+.quest .clearmark {
+  position: absolute;
+  right: -30px;
+  top: 12px;
+  transform: rotate(30deg);
+  background: var(--gold);
+  color: var(--deep);
+  font-size: 11px;
+  letter-spacing: .2em;
+  padding: 2px 34px;
+}
+
+/* ===== 대사창 ===== */
+.dialogue {
+  margin-top: 22px;
+  background: linear-gradient(180deg, #101748, #0a0f30);
+  border: 4px solid var(--frame);
+  box-shadow: 0 0 0 4px var(--deep), 0 0 0 8px var(--frame);
+  padding: 18px 20px;
+  min-height: 104px;
+  position: relative;
+  cursor: pointer;
+}
+
+.dialogue .who {
+  position: absolute;
+  top: -16px;
+  left: 16px;
+  background: var(--gold);
+  color: var(--deep);
+  font-size: 12.5px;
+  padding: 1px 12px;
+  border: 3px solid var(--frame);
+}
+
+.dialogue p {
+  font-size: 15.5px;
+  min-height: 3em;
+  white-space: pre-wrap;
+}
+
+.dialogue .next {
+  position: absolute;
+  right: 16px;
+  bottom: 10px;
+  color: var(--gold);
+  font-size: 13px;
+  animation: bob .8s steps(2) infinite;
+}
+
+@keyframes bob { 50% { transform: translateY(4px); opacity: .4; } }
+
+.tip {
+  text-align: center;
+  color: var(--dim);
+  font-size: 12px;
+  margin-top: 18px;
+  letter-spacing: .06em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, .dialogue .next { animation: none; }
+  .fill, .stat .blocks i { transition: none; }
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 620px) {
+  body { padding: 14px 10px 40px; }
+  .frame { padding: 16px; }
+  .head { grid-template-columns: 76px 1fr; gap: 14px; }
+  .avatar { width: 76px; height: 76px; font-size: 36px; }
+  .name { font-size: 26px; }
+  .menu button { flex: 1 1 calc(50% - 8px); font-size: 13px; }
+  .stat { grid-template-columns: 88px 1fr 40px; font-size: 13px; }
+  .item { grid-template-columns: 40px 1fr; }
+  .item .rank { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="frame">
+
+    <!-- ===== 캐릭터 헤더 ===== -->
+    <div class="head">
+      <div class="avatar">🧑‍💻</div>
+
+      <div>
+        <div class="name-row">
+          <span class="lv">LV.<b id="lv">17</b></span>
+          <h1 class="name">김전택</h1>
+        </div>
+        <p class="job">WEB DESIGNER &amp; DEVELOPER / 3D MODELER</p>
+
+        <div class="gauge">
+          <b class="hp">HP</b>
+          <div class="track"><div class="fill hp" data-w="92%"></div></div>
+          <span>체력 92 / 100</span>
+        </div>
+        <div class="gauge">
+          <b class="mp">MP</b>
+          <div class="track"><div class="fill mp" data-w="88%"></div></div>
+          <span>집중 88 / 100</span>
+        </div>
+        <div class="gauge">
+          <b class="ex">EXP</b>
+          <div class="track"><div class="fill ex" data-w="74%"></div></div>
+          <span id="expTxt">다음 레벨까지 74%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 메뉴 ===== -->
+    <nav class="menu" id="menu">
+      <button class="on" data-p="stat">능력치</button>
+      <button data-p="skill">스킬</button>
+      <button data-p="item">아이템</button>
+      <button data-p="quest">업적</button>
+    </nav>
+
+    <!-- ===== 능력치 ===== -->
+    <section class="panel on" id="p-stat">
+      <p class="panel-title">▪ STATUS · 능력치</p>
+
+      <div class="stats" id="statList"></div>
+
+      <p class="stat-note">
+        ※ 능력치는 자기 평가 기준입니다. 실제 수치는 아래 아이템(자격증)과 업적으로 증명됩니다.
+      </p>
+    </section>
+
+    <!-- ===== 스킬 ===== -->
+    <section class="panel" id="p-skill">
+      <p class="panel-title">▪ SKILL · 보유 기술</p>
+
+      <div class="skills">
+        <article class="skill">
+          <div class="ic">🎨</div>
+          <div>
+            <h3>웹 디자인<span class="lvtag">LV.9</span></h3>
+            <p>화면 구성과 시각적 흐름을 직접 설계한다. 기기 크기에 맞춰 자동으로 대응하는 반응형 화면을 만든다.</p>
+            <p class="cost">▸ 사용 도구 : UI 디자인 · 레이아웃 · 타이포그래피</p>
+          </div>
+        </article>
+
+        <article class="skill">
+          <div class="ic">💻</div>
+          <div>
+            <h3>웹 개발<span class="lvtag">LV.8</span></h3>
+            <p>디자인한 화면을 코드로 옮겨 실제로 작동하는 페이지로 완성한다.</p>
+            <p class="cost">▸ 사용 언어 : HTML · CSS · JavaScript</p>
+          </div>
+        </article>
+
+        <article class="skill">
+          <div class="ic">🧊</div>
+          <div>
+            <h3>게임 모델링<span class="lvtag">LV.7</span></h3>
+            <p>게임에 사용되는 3D 모델과 리소스를 제작한다.</p>
+            <p class="cost">▸ 작업 범위 : 3D 모델링 · 게임 리소스 · 텍스처</p>
+          </div>
+        </article>
+
+        <article class="skill">
+          <div class="ic">📊</div>
+          <div>
+            <h3>사무 · 회계<span class="lvtag">LV.8</span></h3>
+            <p>문서 처리와 사무 자동화를 수행한다. 보유 자격증으로 검증된 능력.</p>
+            <p class="cost">▸ 사용 도구 : Excel · Word · PowerPoint</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 아이템 (자격증) ===== -->
+    <section class="panel" id="p-item">
+      <p class="panel-title">▪ ITEM · 획득한 자격증</p>
+
+      <!-- 목록은 아래 <script>의 CERTS 만 고치면 됩니다 -->
+      <div class="items" id="itemList"></div>
+
+      <p class="item-note">＋ 그 외 사무 / 회계 관련 자격증 다수 보유</p>
+    </section>
+
+    <!-- ===== 업적 (경력) ===== -->
+    <section class="panel" id="p-quest">
+      <p class="panel-title">▪ ACHIEVEMENT · 업적</p>
+
+      <div class="quests">
+        <article class="quest clear">
+          <div class="medal">🥈</div>
+          <div>
+            <h3>지방기능경기대회 은메달</h3>
+            <p>웹 디자인 및 개발 직종 출전 — 은메달 획득</p>
+          </div>
+          <span class="clearmark">CLEAR</span>
+        </article>
+
+        <article class="quest clear">
+          <div class="medal">📜</div>
+          <div>
+            <h3>자격증 수집가</h3>
+            <p>컴퓨터활용능력 2급 외 6개 이상 사무 / 회계 관련 자격증 취득</p>
+          </div>
+          <span class="clearmark">CLEAR</span>
+        </article>
+
+        <article class="quest clear">
+          <div class="medal">🚩</div>
+          <div>
+            <h3>현장 경험</h3>
+            <p>여러 취업 캠프에 참여하며 실무 역량과 현장 감각을 쌓음</p>
+          </div>
+          <span class="clearmark">CLEAR</span>
+        </article>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===== 대사창 ===== -->
+  <div class="dialogue" id="dialogue">
+    <span class="who">김전택</span>
+    <p id="dialogueText"></p>
+    <span class="next">▼</span>
+  </div>
+
+  <p class="tip">▸ 메뉴를 눌러 정보를 확인하세요 · 대사창을 클릭하면 다음 대사</p>
+</div>
+
+<script>
+/* =========================================================
+   ★ 자격증(아이템) 목록 — 여기만 고치면 화면에 자동 반영됩니다
+   rank: "legend" | "epic" | "rare"
+   ========================================================= */
+const CERTS = [
+  { name: "E-TEST 마스터",      sub: "정보활용능력 최상위 등급",            icon: "🏅", rank: "legend" },
+  { name: "MOS 마스터",         sub: "Microsoft Office Specialist Master", icon: "🖥️", rank: "legend" },
+  { name: "컴퓨터활용능력 2급",  sub: "대한상공회의소",                      icon: "📗", rank: "epic"   },
+
+  // 기억나는 대로 아래 형식으로 추가하세요.
+  // { name: "자격증 이름", sub: "설명", icon: "📘", rank: "rare" },
+];
+
+const RANK_LABEL = { legend: "LEGEND", epic: "EPIC", rare: "RARE" };
+
+document.getElementById('itemList').innerHTML = CERTS.map((c) => `
+  <div class="item r-${c.rank || 'rare'}">
+    <div class="slot">${c.icon || '📄'}</div>
+    <div>
+      <div class="nm">${c.name}</div>
+      ${c.sub ? `<div class="ds">${c.sub}</div>` : ``}
+    </div>
+    <div class="rank">${RANK_LABEL[c.rank] || 'RARE'}</div>
+  </div>
+`).join('');
+
+
+/* ===== 능력치 (블록 게이지) ===== */
+const STATS = [
+  { name: "웹 디자인",   value: 9 },
+  { name: "웹 개발",     value: 8 },
+  { name: "게임 모델링", value: 7 },
+  { name: "사무 · 회계", value: 8 },
+  { name: "성실도",      value: 9 },
+];
+
+const MAX = 10;
+
+document.getElementById('statList').innerHTML = STATS.map((s) => `
+  <div class="stat" data-v="${s.value}">
+    <span>${s.name}</span>
+    <span class="blocks">
+      ${Array.from({ length: MAX }, (_, i) =>
+        `<i class="${i < s.value ? 'f' : ''}"></i>`).join('')}
+    </span>
+    <span class="num">${s.value} / ${MAX}</span>
+  </div>
+`).join('');
+
+
+/* ===== 나이 → 레벨 ===== */
+const BIRTH = { year: 2009, month: 7, day: 10 };
+
+function getAge(b) {
+  const t = new Date();
+  let age = t.getFullYear() - b.year;
+  const notYet =
+    t.getMonth() + 1 < b.month ||
+    (t.getMonth() + 1 === b.month && t.getDate() < b.day);
+  if (notYet) age--;
+  return age;
+}
+
+const AGE = getAge(BIRTH);
+document.getElementById('lv').textContent = AGE;
+
+
+/* ===== 메뉴 전환 ===== */
+const buttons = document.querySelectorAll('.menu button');
+
+function openPanel(key) {
+  buttons.forEach((b) => b.classList.toggle('on', b.dataset.p === key));
+
+  document.querySelectorAll('.panel').forEach((p) => {
+    p.classList.toggle('on', p.id === `p-${key}`);
+  });
+
+  // 능력치 블록 채우기 애니메이션
+  if (key === 'stat') {
+    document.querySelectorAll('.stat').forEach((el, i) => {
+      el.classList.remove('on');
+      setTimeout(() => el.classList.add('on'), 90 * i);
+    });
+  }
+}
+
+buttons.forEach((b) => b.addEventListener('click', () => openPanel(b.dataset.p)));
+
+
+/* ===== 게이지 채우기 ===== */
+setTimeout(() => {
+  document.querySelectorAll('.fill').forEach((f) => {
+    f.style.width = f.dataset.w;
+  });
+  openPanel('stat');
+}, 250);
+
+
+/* ===== 대사창 (한 글자씩 출력) ===== */
+const LINES = [
+  `안녕하세요. 웹 디자이너 겸 개발자 김전택입니다.\n만 ${AGE}세, 2009년 7월 10일에 태어났습니다.`,
+  `화면을 디자인하는 일과\n그 화면을 실제로 움직이게 만드는 일을\n모두 직접 하는 것을 좋아합니다.`,
+  `지방기능경기대회 웹 디자인 및 개발 직종에서\n은메달을 획득했습니다. 🥈`,
+  `E-TEST 마스터, MOS 마스터를 비롯해\n사무 · 회계 자격증을 ${CERTS.length}개 이상 모았습니다.`,
+  `웹 작업 외에 게임 모델링도 다룹니다.\n메뉴에서 스킬과 아이템을 확인해보세요!`,
+];
+
+const dialogueEl = document.getElementById('dialogueText');
+let lineIdx = 0, charPos = 0, typer = null;
+
+function typeLine() {
+  clearInterval(typer);
+  charPos = 0;
+
+  const text = LINES[lineIdx];
+  typer = setInterval(() => {
+    charPos++;
+    dialogueEl.textContent = text.slice(0, charPos);
+    if (charPos >= text.length) clearInterval(typer);
+  }, 45);
+}
+
+document.getElementById('dialogue').addEventListener('click', () => {
+  const text = LINES[lineIdx];
+
+  // 아직 출력 중이면 전체를 즉시 표시
+  if (charPos < text.length) {
+    clearInterval(typer);
+    charPos = text.length;
+    dialogueEl.textContent = text;
+    return;
+  }
+
+  lineIdx = (lineIdx + 1) % LINES.length;
+  typeLine();
+});
+
+typeLine();
+</script>
+<a href="./" style="position:fixed;left:14px;bottom:14px;z-index:9999;font:600 13px/1 system-ui,-apple-system,sans-serif;text-decoration:none;color:#fff;background:rgba(18,20,26,.85);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.35)">&#8592; 목록</a>
+</body>
+</html>
