@@ -167,6 +167,30 @@ body {
 
 /* ===== 미리보기별 스타일 ===== */
 
+/* v1 타이포그래피 */
+.t-v1 {
+  background: #1a1917;
+  color: #e8e4da;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.t-v1 em {
+  font-style: normal; display: block;
+  font-size: 7.5px; letter-spacing: .3em;
+  color: #c4633c; margin-bottom: 9px;
+}
+.t-v1 b {
+  display: block; font-size: 36px; font-weight: 700;
+  letter-spacing: -.055em; line-height: .95;
+}
+.t-v1 b sup {
+  font-size: 8px; font-weight: 400; color: #5d574d;
+  margin-left: 6px; vertical-align: super;
+}
+.t-v1 .rule { display: block; height: 1px; background: #2f2d29; margin: 14px 0 9px; }
+.t-v1 u { text-decoration: none; font-size: 8px; color: #918a7d; letter-spacing: .04em; }
+
 /* v2 다크 네온 */
 .t-v2 {
   background:
@@ -402,6 +426,23 @@ body {
         <h2>다크 네온</h2>
         <p>그라데이션 배경에 타이핑 효과와 숫자 카운트업이 들어간 표준적인 원페이지입니다.</p>
         <div class="tags"><b>다크</b><b>타이핑</b><b>게이지</b></div>
+        <p class="go">들어가기</p>
+      </div>
+    </a>
+
+    <!-- v1 -->
+    <a class="card" href="v1.html">
+      <div class="thumb t-v1">
+        <em>자기소개</em>
+        <b>김전택<sup>2009</sup></b>
+        <span class="rule"></span>
+        <u>2009. 07. 10. · 웹 디자인 · 개발 · 게임 모델링</u>
+      </div>
+      <div class="card-body">
+        <p class="card-no">VERSION 01</p>
+        <h2>타이포그래피</h2>
+        <p>장식을 걷어내고 글과 선만으로 구성했습니다. 읽는 데 집중한 페이지입니다.</p>
+        <div class="tags"><b>무장식</b><b>큰 글자</b><b>읽는 페이지</b></div>
         <p class="go">들어가기</p>
       </div>
     </a>
